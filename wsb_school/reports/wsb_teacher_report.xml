@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_wsb_teacher_performance">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="line">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="row mb-4">
+                            <div class="col-12 text-center">
+                                <h2 class="text-primary">WSB SCHOOL — TEACHER PERFORMANCE TRACKER</h2>
+                                <h4><t t-esc="line.month_year_label"/></h4>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-4">
+                                <strong>Teacher:</strong> <t t-esc="line.teacher_id.name"/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Category:</strong>
+                                <t t-esc="dict(line._fields['category'].selection).get(line.category, '')"/>
+                            </div>
+                            <div class="col-4">
+                                <strong>Working Days (Sun–Thu):</strong>
+                                <t t-esc="line.working_days"/>
+                            </div>
+                        </div>
+
+                        <!-- Summary Table -->
+                        <table class="table table-sm table-bordered mb-4">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>P/D/Y (Present)</th>
+                                    <th>L/P(prt) (Late)</th>
+                                    <th>A/N (Absent)</th>
+                                    <th>EL (Earned Leave)</th>
+                                    <th>H (Holiday)</th>
+                                    <th>NA</th>
+                                    <th class="text-success">Score %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><t t-esc="line.count_p"/></td>
+                                    <td><t t-esc="line.count_lp"/></td>
+                                    <td><t t-esc="line.count_a"/></td>
+                                    <td><t t-esc="line.count_el"/></td>
+                                    <td><t t-esc="line.count_h"/></td>
+                                    <td><t t-esc="line.count_na"/></td>
+                                    <td class="fw-bold text-success">
+                                        <t t-esc="'%.1f%%' % line.score_pct"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Daily Grid -->
+                        <h5>Daily Attendance Record</h5>
+                        <table class="table table-sm table-bordered text-center">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <t t-foreach="range(1, 24)" t-as="d">
+                                        <th>D<t t-esc="d"/></th>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <t t-foreach="['d01','d02','d03','d04','d05','d06','d07','d08','d09','d10','d11','d12','d13','d14','d15','d16','d17','d18','d19','d20','d21','d22','d23']" t-as="field_name">
+                                        <td>
+                                            <t t-esc="getattr(line, field_name) or '—'"/>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <t t-if="line.notes">
+                            <div class="mt-3 border p-2">
+                                <strong>Notes:</strong> <t t-esc="line.notes"/>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_wsb_report_teacher" model="ir.actions.report">
+        <field name="name">Teacher Attendance Report</field>
+        <field name="model">wsb.teacher.performance.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">wsb_school.report_wsb_teacher_performance</field>
+        <field name="report_file">wsb_school.report_wsb_teacher_performance</field>
+        <field name="binding_model_id" ref="model_wsb_teacher_performance_line"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

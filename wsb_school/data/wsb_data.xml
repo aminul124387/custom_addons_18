@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ── Sequences ───────────────────────────────────────────────── -->
+        <record id="seq_wsb_student" model="ir.sequence">
+            <field name="name">WSB Student ID</field>
+            <field name="code">wsb.student</field>
+            <field name="prefix">WSB/STU/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_wsb_teacher" model="ir.sequence">
+            <field name="name">WSB Teacher / Staff ID</field>
+            <field name="code">wsb.teacher</field>
+            <field name="prefix">WSB/TCH/%(year)s/</field>
+            <field name="padding">3</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- ── Subjects ───────────────────────────────────────────────── -->
+        <record id="subject_english" model="wsb.subject">
+            <field name="name">English</field>
+            <field name="code">ENG</field>
+        </record>
+        <record id="subject_maths" model="wsb.subject">
+            <field name="name">Mathematics</field>
+            <field name="code">MATH</field>
+        </record>
+        <record id="subject_science" model="wsb.subject">
+            <field name="name">Science</field>
+            <field name="code">SCI</field>
+        </record>
+        <record id="subject_social" model="wsb.subject">
+            <field name="name">Social Studies</field>
+            <field name="code">SS</field>
+        </record>
+        <record id="subject_ict" model="wsb.subject">
+            <field name="name">ICT</field>
+            <field name="code">ICT</field>
+        </record>
+        <record id="subject_art" model="wsb.subject">
+            <field name="name">Art &amp; Craft</field>
+            <field name="code">ART</field>
+        </record>
+        <record id="subject_pe" model="wsb.subject">
+            <field name="name">Physical Education</field>
+            <field name="code">PE</field>
+        </record>
+        <record id="subject_islamic" model="wsb.subject">
+            <field name="name">Islamic Studies</field>
+            <field name="code">ISL</field>
+        </record>
+        <record id="subject_bangla" model="wsb.subject">
+            <field name="name">Bangla</field>
+            <field name="code">BAN</field>
+        </record>
+        <record id="subject_moral" model="wsb.subject">
+            <field name="name">Moral Education</field>
+            <field name="code">MOR</field>
+        </record>
+
+        <!-- ── Grade Configs ──────────────────────────────────────────── -->
+        <record id="grade_nursery" model="wsb.grade.config">
+            <field name="name">Nursery</field>
+            <field name="code">nursery</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="grade_kg" model="wsb.grade.config">
+            <field name="name">KG</field>
+            <field name="code">kg</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="grade_1" model="wsb.grade.config">
+            <field name="name">Grade 1</field>
+            <field name="code">1</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="grade_2" model="wsb.grade.config">
+            <field name="name">Grade 2</field>
+            <field name="code">2</field>
+            <field name="sequence">4</field>
+        </record>
+        <record id="grade_3" model="wsb.grade.config">
+            <field name="name">Grade 3</field>
+            <field name="code">3</field>
+            <field name="sequence">5</field>
+        </record>
+        <record id="grade_4" model="wsb.grade.config">
+            <field name="name">Grade 4</field>
+            <field name="code">4</field>
+            <field name="sequence">6</field>
+        </record>
+        <record id="grade_5" model="wsb.grade.config">
+            <field name="name">Grade 5</field>
+            <field name="code">5</field>
+            <field name="sequence">7</field>
+        </record>
+
+        <!-- ── Demo Teachers (from spreadsheet) ──────────────────────── -->
+        <record id="teacher_amena" model="wsb.teacher">
+            <field name="name">Amena Miss</field>
+            <field name="category">coordinator</field>
+        </record>
+        <record id="teacher_maksuda" model="wsb.teacher">
+            <field name="name">Maksuda Miss</field>
+            <field name="category">coordinator</field>
+        </record>
+        <record id="teacher_sayma" model="wsb.teacher">
+            <field name="name">Sayma Miss</field>
+            <field name="category">hrt</field>
+        </record>
+        <record id="teacher_lima" model="wsb.teacher">
+            <field name="name">Lima Miss</field>
+            <field name="category">assistant_hrt</field>
+        </record>
+        <record id="teacher_farhana" model="wsb.teacher">
+            <field name="name">Farhana Miss</field>
+            <field name="category">assistant_hrt</field>
+        </record>
+        <record id="teacher_jui" model="wsb.teacher">
+            <field name="name">Jui Miss</field>
+            <field name="category">assistant_hrt</field>
+        </record>
+        <record id="teacher_mukta" model="wsb.teacher">
+            <field name="name">Mukta Miss</field>
+            <field name="category">assistant_hrt</field>
+        </record>
+        <record id="teacher_tomalika" model="wsb.teacher">
+            <field name="name">Tomalika Miss</field>
+            <field name="category">hrt</field>
+        </record>
+
+        <!-- ── Demo Performance Lines (May 2026) ─────────────────────── -->
+        <record id="perf_amena_may2026" model="wsb.teacher.performance.line">
+            <field name="teacher_id" ref="teacher_amena"/>
+            <field name="month">05</field>
+            <field name="year">2026</field>
+            <field name="working_days">21</field>
+            <field name="d17">P</field>
+            <field name="d18">P</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="perf_maksuda_may2026" model="wsb.teacher.performance.line">
+            <field name="teacher_id" ref="teacher_maksuda"/>
+            <field name="month">05</field>
+            <field name="year">2026</field>
+            <field name="working_days">21</field>
+            <field name="d17">P</field>
+            <field name="d18">P</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="perf_sayma_may2026" model="wsb.teacher.performance.line">
+            <field name="teacher_id" ref="teacher_sayma"/>
+            <field name="month">05</field>
+            <field name="year">2026</field>
+            <field name="working_days">21</field>
+            <field name="d17">A</field>
+            <field name="d18">P</field>
+            <field name="sequence">4</field>
+        </record>
+
+    </data>
+</odoo>

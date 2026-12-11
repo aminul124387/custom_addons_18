@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_fruits" model="ir.ui.view">
+        <field name="name">sale.order.form.fruits</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Web Order" name="fruits_web_order" invisible="not fruits_web_order">
+                    <group>
+                        <field name="fruits_web_order"/>
+                        <field name="fruits_delivery_address"/>
+                        <field name="fruits_whatsapp_status"/>
+                        <field name="fruits_whatsapp_message"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_search_fruits" model="ir.ui.view">
+        <field name="name">sale.order.search.fruits</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <filter string="Fruits Page Orders" name="fruits_web_order" domain="[('fruits_web_order', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fruits_order_action" model="ir.actions.act_window">
+        <field name="name">Fruits Page Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('fruits_web_order', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <!-- ✅ TREE VIEW -->
+    <record id="view_wsb_classroom_observation_list" model="ir.ui.view">
+        <field name="name">wsb.classroom.observation.list</field>
+        <field name="model">wsb.classroom.observation</field>
+        <field name="arch" type="xml">
+            <list string="Classroom Observations"
+                  decoration-warning="follow_up_done == False and follow_up_date != False">
+
+                <!-- ✅ required for decoration -->
+                <field name="follow_up_done" invisible="1"/>
+                <field name="follow_up_date" invisible="1"/>
+
+                <field name="sequence" string="#"/>
+                <field name="date"/>
+                <field name="month"/>
+                <field name="observer_id"/>
+                <field name="teacher_observed_id"/>
+                <field name="subject_topic"/>
+                <field name="class_grade"/>
+
+                <field name="rating"
+                       widget="badge"
+                       decoration-success="rating == 'excellent'"
+                       decoration-info="rating == 'good'"
+                       decoration-warning="rating == 'satisfactory'"
+                       decoration-danger="rating == 'needs_improvement'"/>
+
+                <field name="follow_up_date"/>
+                <field name="follow_up_done"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_wsb_classroom_observation_form" model="ir.ui.view">
+        <field name="name">wsb.classroom.observation.form</field>
+        <field name="model">wsb.classroom.observation</field>
+        <field name="arch" type="xml">
+            <form string="Classroom Observation">
+                <sheet>
+                    <div class="alert alert-secondary mb-3">
+                        <i class="fa fa-info-circle"/> 
+                        Every classroom observation is recorded here. 
+                        Use this for <strong>developmental feedback</strong>, not surveillance.
+                    </div>
+                    <group>
+                        <group string="Observation Details">
+                            <field name="sequence" string="# Seq"/>
+                            <field name="date"/>
+                            <field name="month" readonly="1"/>
+                            <field name="observer_id"/>
+                            <field name="teacher_observed_id"/>
+                            <field name="subject_topic"/>
+                            <field name="class_grade"/>
+                            <field name="rating"/>
+                        </group>
+                        <group string="Follow-up">
+                            <field name="follow_up_date"/>
+                            <field name="follow_up_done"/>
+                        </group>
+                    </group>
+                    <group string="Strengths Noted">
+                        <field name="strengths_noted" nolabel="1"
+                               placeholder="What went well? Teaching techniques, student engagement, classroom management…"/>
+                    </group>
+                    <group string="Areas to Develop">
+                        <field name="areas_to_develop" nolabel="1"
+                               placeholder="Areas that could be improved…"/>
+                    </group>
+                    <group string="Action Item">
+                        <field name="action_item" nolabel="1"
+                               placeholder="Specific action agreed with teacher…"/>
+                    </group>
+                    <group string="Additional Notes">
+                        <field name="notes" nolabel="1"
+                               placeholder="Any other observations…"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_wsb_classroom_observation_search" model="ir.ui.view">
+        <field name="name">wsb.classroom.observation.search</field>
+        <field name="model">wsb.classroom.observation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="teacher_observed_id" string="Teacher"/>
+                <field name="observer_id" string="Observer"/>
+                <field name="month"/>
+                <filter string="Follow-up Pending" name="followup_pending"
+                        domain="[('follow_up_done','=',False),('follow_up_date','!=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Teacher" name="by_teacher"
+                            context="{'group_by': 'teacher_observed_id'}"/>
+                    <filter string="Observer" name="by_observer"
+                            context="{'group_by': 'observer_id'}"/>
+                    <filter string="Month" name="by_month"
+                            context="{'group_by': 'month'}"/>
+                    <filter string="Rating" name="by_rating"
+                            context="{'group_by': 'rating'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wsb_classroom_observation" model="ir.actions.act_window">
+        <field name="name">Classroom Observations</field>
+        <field name="res_model">wsb.classroom.observation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Log a classroom observation.
+            </p>
+        </field>
+    </record>
+
+</odoo>

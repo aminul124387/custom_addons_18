@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_fruits" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.fruits</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="95"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Fruits Page" string="Fruits Page" name="fruits_item_page" groups="sales_team.group_sale_manager">
+                    <block title="WhatsApp Orders" name="fruits_whatsapp">
+                        <setting string="WhatsApp Order Number" help="Orders are sent to this WhatsApp number. International format, e.g. 8801712345678">
+                            <field name="fruits_whatsapp_number" placeholder="8801712345678"/>
+                        </setting>
+                        <setting string="Auto-confirm Orders" help="Confirm the sales order immediately (reserves stock and creates the delivery).">
+                            <field name="fruits_auto_confirm"/>
+                        </setting>
+                        <setting string="WhatsApp Cloud API" help="Send the order message automatically from your WhatsApp Business API account instead of opening WhatsApp in the customer's browser.">
+                            <field name="fruits_api_enabled"/>
+                            <div class="content-group mt-2" invisible="not fruits_api_enabled">
+                                <div class="row">
+                                    <label for="fruits_api_phone_id" class="col-lg-4 o_light_label"/>
+                                    <field name="fruits_api_phone_id"/>
+                                </div>
+                                <div class="row">
+                                    <label for="fruits_api_token" class="col-lg-4 o_light_label"/>
+                                    <field name="fruits_api_token" password="True"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Page Texts" name="fruits_texts">
+                        <setting string="Page Title">
+                            <field name="fruits_hero_title"/>
+                        </setting>
+                        <setting string="Page Subtitle">
+                            <field name="fruits_hero_subtitle"/>
+                        </setting>
+                        <setting string="Top Bar Note" help="e.g. Free delivery on orders over 1000">
+                            <field name="fruits_delivery_note"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fruits_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'fruits_item_page', 'bin_size': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Categories -->
+        <record id="module_category_wsb" model="ir.module.category">
+            <field name="name">WSB School</field>
+            <field name="description">WSB School Management</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- Groups -->
+        <record id="group_wsb_admin" model="res.groups">
+            <field name="name">WSB Administrator</field>
+            <field name="category_id" ref="module_category_wsb"/>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="group_wsb_coordinator" model="res.groups">
+            <field name="name">WSB Coordinator</field>
+            <field name="category_id" ref="module_category_wsb"/>
+            <field name="implied_ids" eval="[]"/>
+        </record>
+
+        <record id="group_wsb_hrt" model="res.groups">
+            <field name="name">WSB HRT / Teacher</field>
+            <field name="category_id" ref="module_category_wsb"/>
+        </record>
+
+        <record id="group_wsb_readonly" model="res.groups">
+            <field name="name">WSB Read Only</field>
+            <field name="category_id" ref="module_category_wsb"/>
+        </record>
+    </data>
+</odoo>

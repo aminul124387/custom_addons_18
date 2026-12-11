@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_fruits" model="fruits.category">
+        <field name="name">Fruits</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="category_vegetables" model="fruits.category">
+        <field name="name">Vegetables</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="param_hero_title" model="ir.config_parameter">
+        <field name="key">fruits_item_page.hero_title</field>
+        <field name="value">Fresh Fruits &amp; Vegetables</field>
+    </record>
+    <record id="param_hero_subtitle" model="ir.config_parameter">
+        <field name="key">fruits_item_page.hero_subtitle</field>
+        <field name="value">Hand-picked, quality checked and delivered to your door.</field>
+    </record>
+    <record id="param_auto_confirm" model="ir.config_parameter">
+        <field name="key">fruits_item_page.auto_confirm</field>
+        <field name="value">True</field>
+    </record>
+</odoo>

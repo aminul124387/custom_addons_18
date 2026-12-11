@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Teacher List ───────────────────────────────────────────────── -->
+    <record id="view_wsb_teacher_list" model="ir.ui.view">
+        <field name="name">wsb.teacher.list</field>
+        <field name="model">wsb.teacher</field>
+        <field name="arch" type="xml">
+            <list string="Teachers / Staff">
+                <field name="teacher_id" optional="show"/>
+                <field name="name"/>
+                <field name="category" widget="badge"/>
+                <field name="subject_ids" widget="many2many_tags"/>
+                <field name="student_count" string="Students"/>
+                <field name="observation_count" string="Observations"/>
+                <field name="mobile" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'on_leave'"
+                       decoration-muted="state == 'resigned'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_wsb_teacher_form" model="ir.ui.view">
+        <field name="name">wsb.teacher.form</field>
+        <field name="model">wsb.teacher</field>
+        <field name="arch" type="xml">
+            <form string="Teacher / Staff">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="active,on_leave,resigned"/>
+                </header>
+                <sheet>
+
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button class="oe_stat_button"-->
+<!--                                icon="fa-users"-->
+<!--                                name="student_ids"-->
+<!--                                type="object"-->
+<!--                                attrs="{'invisible': [('category','not in',['hrt','assistant_hrt'])]}">-->
+
+<!--                            <field name="student_count" widget="statinfo" string="Students"/>-->
+<!--                        </button>-->
+
+<!--                        <button class="oe_stat_button"-->
+<!--                                icon="fa-eye"-->
+<!--                                name="observation_ids"-->
+<!--                                type="object">-->
+
+<!--                            <field name="observation_count" widget="statinfo" string="Observations"/>-->
+<!--                        </button>-->
+<!--                    </div>-->
+
+                    <field name="photo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Teacher/Staff Name"/>
+                        </h1>
+                        <field name="teacher_id" readonly="1" class="text-muted"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="subject_ids" widget="many2many_tags"/>
+                            <field name="grade_ids" widget="many2many_tags"/>
+                            <field name="join_date"/>
+                        </group>
+                        <group>
+                            <field name="mobile"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wsb_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers &amp; Staff</field>
+        <field name="res_model">wsb.teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ── Performance Tracker List ──────────────────────────────────── -->
+    <record id="view_wsb_teacher_performance_list" model="ir.ui.view">
+        <field name="name">wsb.teacher.performance.line.list</field>
+        <field name="model">wsb.teacher.performance.line</field>
+        <field name="arch" type="xml">
+            <list string="Teacher Performance Tracker"
+                  decoration-danger="score_pct &lt; 50"
+                  decoration-warning="score_pct &lt; 80">
+                <field name="sequence" string="#" widget="handle"/>
+                <field name="teacher_id" string="Teacher"/>
+                <field name="category" string="Category" widget="badge"/>
+                <field name="month_year_label" string="Month"/>
+                <field name="working_days" string="Work Days"/>
+                <!-- Week 1 -->
+                <field name="d01" string="D1" optional="hide"/>
+                <field name="d02" string="D2" optional="hide"/>
+                <field name="d03" string="D3" optional="show"/>
+                <field name="d04" string="D4" optional="show"/>
+                <field name="d05" string="D5" optional="show"/>
+                <!-- Week 2 -->
+                <field name="d06" string="D6" optional="show"/>
+                <field name="d07" string="D7" optional="show"/>
+                <field name="d08" string="D8" optional="show"/>
+                <field name="d09" string="D9" optional="show"/>
+                <field name="d10" string="D10" optional="show"/>
+                <!-- Week 3 -->
+                <field name="d11" string="D11" optional="show"/>
+                <field name="d12" string="D12" optional="show"/>
+                <field name="d13" string="D13" optional="show"/>
+                <field name="d14" string="D14" optional="show"/>
+                <field name="d15" string="D15" optional="show"/>
+                <!-- Week 4 -->
+                <field name="d16" string="D16" optional="show"/>
+                <field name="d17" string="D17" optional="show"/>
+                <field name="d18" string="D18" optional="show"/>
+                <field name="d19" string="D19" optional="show"/>
+                <field name="d20" string="D20" optional="show"/>
+                <!-- Week 5 -->
+                <field name="d21" string="D21" optional="show"/>
+                <field name="d22" string="D22" optional="hide"/>
+                <field name="d23" string="D23" optional="hide"/>
+                <!-- Summary -->
+                <field name="count_p" string="P/D/Y"/>
+                <field name="count_lp" string="L/P(prt)"/>
+                <field name="count_a" string="A/N"/>
+                <field name="count_el" string="EL"/>
+                <field name="count_h" string="H"/>
+                <field name="count_na" string="NA"/>
+                <field name="score_pct" string="Score %" widget="percentage"
+                       decoration-success="score_pct &gt;= 80"
+                       decoration-warning="score_pct &gt;= 50 and score_pct &lt; 80"
+                       decoration-danger="score_pct &lt; 50"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_wsb_teacher_performance_form" model="ir.ui.view">
+        <field name="name">wsb.teacher.performance.line.form</field>
+        <field name="model">wsb.teacher.performance.line</field>
+        <field name="arch" type="xml">
+            <form string="Teacher Performance — Monthly">
+                <sheet>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="teacher_id"
+                                   options="{'no_create': True}"/>
+                            <span class="text-muted ms-2 fs-6">
+                                —
+                                <field name="month_year_label" readonly="1"/>
+                            </span>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="month"/>
+                            <field name="year"/>
+                            <field name="working_days"/>
+                        </group>
+                        <group string="Summary (auto-computed)">
+                            <field name="count_p" readonly="1" string="P/D/Y (Present)"/>
+                            <field name="count_lp" readonly="1" string="L/P(prt) (Late/Partial)"/>
+                            <field name="count_a" readonly="1" string="A/N (Absent)"/>
+                            <field name="count_el" readonly="1" string="EL (Earned Leave)"/>
+                            <field name="count_h" readonly="1" string="H (Holiday)"/>
+                            <field name="count_na" readonly="1" string="NA (Not Applicable)"/>
+                            <field name="score_pct" readonly="1" string="Score %"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Week 1">
+                            <group>
+                                <group>
+                                    <field name="d01" string="Day 1 (Sun)"/>
+                                    <field name="d02" string="Day 2 (Mon)"/>
+                                    <field name="d03" string="Day 3 (Tue)"/>
+                                </group>
+                                <group>
+                                    <field name="d04" string="Day 4 (Wed)"/>
+                                    <field name="d05" string="Day 5 (Thu)"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Week 2">
+                            <group>
+                                <group>
+                                    <field name="d06" string="Day 6 (Sun)"/>
+                                    <field name="d07" string="Day 7 (Mon)"/>
+                                    <field name="d08" string="Day 8 (Tue)"/>
+                                </group>
+                                <group>
+                                    <field name="d09" string="Day 9 (Wed)"/>
+                                    <field name="d10" string="Day 10 (Thu)"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Week 3">
+                            <group>
+                                <group>
+                                    <field name="d11" string="Day 11 (Sun)"/>
+                                    <field name="d12" string="Day 12 (Mon)"/>
+                                    <field name="d13" string="Day 13 (Tue)"/>
+                                </group>
+                                <group>
+                                    <field name="d14" string="Day 14 (Wed)"/>
+                                    <field name="d15" string="Day 15 (Thu)"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Week 4">
+                            <group>
+                                <group>
+                                    <field name="d16" string="Day 16 (Sun)"/>
+                                    <field name="d17" string="Day 17 (Mon)"/>
+                                    <field name="d18" string="Day 18 (Tue)"/>
+                                </group>
+                                <group>
+                                    <field name="d19" string="Day 19 (Wed)"/>
+                                    <field name="d20" string="Day 20 (Thu)"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Week 5">
+                            <group>
+                                <group>
+                                    <field name="d21" string="Day 21 (Sun)"/>
+                                    <field name="d22" string="Day 22 (Mon)"/>
+                                    <field name="d23" string="Day 23 (Tue)"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_wsb_teacher_performance_search" model="ir.ui.view">
+        <field name="name">wsb.teacher.performance.line.search</field>
+        <field name="model">wsb.teacher.performance.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="teacher_id"/>
+                <field name="month"/>
+                <filter string="Low Score (&lt;50%)" name="low"
+                        domain="[('score_pct','&lt;',50)]"/>
+                <filter string="Needs Review (50–80%)" name="medium"
+                        domain="[('score_pct','&gt;=',50),('score_pct','&lt;',80)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Teacher" name="by_teacher"
+                            context="{'group_by': 'teacher_id'}"/>
+                    <filter string="Month" name="by_month"
+                            context="{'group_by': 'month_year_label'}"/>
+                    <filter string="Category" name="by_category"
+                            context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wsb_teacher_performance" model="ir.actions.act_window">
+        <field name="name">Teacher Performance Tracker</field>
+        <field name="res_model">wsb.teacher.performance.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add a monthly performance record for a teacher.
+            </p>
+        </field>
+    </record>
+
+    <!-- ── Subject Config ─────────────────────────────────────────────── -->
+    <record id="view_wsb_subject_list" model="ir.ui.view">
+        <field name="name">wsb.subject.list</field>
+        <field name="model">wsb.subject</field>
+        <field name="arch" type="xml">
+            <list string="Subjects" editable="top">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_wsb_subject" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">wsb.subject</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ── Grade Config ────────────────────────────────────────────────── -->
+    <record id="view_wsb_grade_config_list" model="ir.ui.view">
+        <field name="name">wsb.grade.config.list</field>
+        <field name="model">wsb.grade.config</field>
+        <field name="arch" type="xml">
+            <list string="Grade Config" editable="top">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_wsb_grade_config" model="ir.actions.act_window">
+        <field name="name">Grade Configuration</field>
+        <field name="res_model">wsb.grade.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

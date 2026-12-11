@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="product_listing_snippet" name="Product Listing Snippet">
+<section class="oe_product_listing_snippet py-5">
+<div class="container">
+<h2 class="text-center mb-4">Our Products</h2>
+<div id="product_cards" class="row"></div>
+</div>
+</section>
+</template>
+</odoo>

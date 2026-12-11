@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ✅ TASK TREE VIEW -->
+    <record id="view_wsb_task_list" model="ir.ui.view">
+        <field name="name">wsb.task.list</field>
+        <field name="model">wsb.task</field>
+        <field name="arch" type="xml">
+            <list string="Tasks"
+                  decoration-success="student_status == 'completed'"
+                  decoration-danger="student_status == 'overdue'"
+                  decoration-warning="help_required == True">
+
+                <field name="task_number" string="#"/>
+                <field name="learning_plan_id" string="Plan"/>
+                <field name="week"/>
+                <field name="subject_id"/>
+                <field name="task_category"/>
+                <field name="task_subtype"/>
+                <field name="task_title"/>
+                <field name="date_assigned"/>
+                <field name="due_date"/>
+
+                <field name="student_status"
+                       widget="badge"
+                       decoration-success="student_status == 'completed'"
+                       decoration-danger="student_status == 'overdue'"
+                       decoration-warning="student_status == 'in_progress'"/>
+
+                <field name="date_completed"/>
+                <field name="help_required" widget="boolean_toggle"/>
+                <field name="helped_by"/>
+
+                <field name="outcome"
+                       widget="badge"
+                       decoration-success="outcome == 'mastered'"
+                       decoration-warning="outcome == 'developing'"
+                       decoration-danger="outcome == 'not_proficient'"/>
+
+                <field name="hrt_checked"/>
+                <field name="points_awarded"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_wsb_task_form" model="ir.ui.view">
+        <field name="name">wsb.task.form</field>
+        <field name="model">wsb.task</field>
+        <field name="arch" type="xml">
+            <form string="Task">
+                <sheet>
+                    <group>
+                        <group string="Task Details">
+                            <field name="learning_plan_id"/>
+                            <field name="student_id" readonly="1"/>
+                            <field name="hrt_id" readonly="1" string="HRT"/>
+                            <field name="task_number"/>
+                            <field name="week"/>
+                            <field name="subject_id"/>
+                            <field name="task_category"/>
+                            <field name="task_subtype"/>
+                            <field name="task_title"/>
+                        </group>
+                        <group string="Dates &amp; Status">
+                            <field name="date_assigned"/>
+                            <field name="due_date"/>
+                            <field name="student_status"/>
+                            <field name="date_completed"/>
+                            <field name="outcome"/>
+                            <field name="points_awarded"/>
+                        </group>
+                    </group>
+                    <group string="Resources">
+                        <field name="resource_link_1" widget="url"
+                               placeholder="https://…"/>
+                        <field name="resource_link_2" widget="url"
+                               placeholder="https://…"/>
+                    </group>
+                    <group string="Help &amp; Peer">
+                        <group>
+                            <field name="help_required"/>
+                            <field name="helped_by"/>
+                        </group>
+                        <group>
+                            <field name="peer_name"/>
+                            <field name="peer_grade"/>
+                        </group>
+                    </group>
+                    <group string="HRT Review">
+                        <field name="hrt_checked"/>
+                        <field name="hrt_comment" placeholder="HRT feedback…"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_wsb_task_search" model="ir.ui.view">
+        <field name="name">wsb.task.search</field>
+        <field name="model">wsb.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="task_title"/>
+                <field name="student_id"/>
+                <field name="subject_id"/>
+                <filter string="Needs Help" name="need_help"
+                        domain="[('help_required','=',True)]"/>
+                <filter string="Overdue" name="overdue"
+                        domain="[('student_status','=','overdue')]"/>
+                <filter string="Completed" name="completed"
+                        domain="[('student_status','=','completed')]"/>
+                <filter string="HRT Not Checked" name="hrt_unchecked"
+                        domain="[('hrt_checked','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Student" name="by_student"
+                            context="{'group_by': 'student_id'}"/>
+                    <filter string="Subject" name="by_subject"
+                            context="{'group_by': 'subject_id'}"/>
+                    <filter string="Week" name="by_week"
+                            context="{'group_by': 'week'}"/>
+                    <filter string="Status" name="by_status"
+                            context="{'group_by': 'student_status'}"/>
+                    <filter string="Outcome" name="by_outcome"
+                            context="{'group_by': 'outcome'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wsb_task" model="ir.actions.act_window">
+        <field name="name">All Tasks</field>
+        <field name="res_model">wsb.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No tasks yet.</p>
+        </field>
+    </record>
+
+</odoo>

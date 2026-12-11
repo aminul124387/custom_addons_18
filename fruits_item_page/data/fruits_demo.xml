@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Demo data for the fruits page: catalogue, stock, customers and web orders
+     in every stage (abandoned cart, confirmed, delivered, invoiced, paid, cancelled). -->
+<odoo noupdate="1">
+
+    <!-- Extra category -->
+    <record id="category_greens" model="fruits.category">
+        <field name="name">Leafy Greens &amp; Herbs</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <!-- Shop settings -->
+    <record id="demo_param_whatsapp" model="ir.config_parameter">
+        <field name="key">fruits_item_page.whatsapp_number</field>
+        <field name="value">8801700000000</field>
+    </record>
+    <record id="demo_param_delivery_note" model="ir.config_parameter">
+        <field name="key">fruits_item_page.delivery_note</field>
+        <field name="value">Free delivery in Dhaka on orders over 1,000. Order before 2 pm for same-day delivery.</field>
+    </record>
+
+    <!-- Products (fresh produce is VAT exempt, so no sales taxes) -->
+    <record id="demo_apple" model="product.product">
+        <field name="name">Red Apple</field>
+        <field name="list_price">220</field>
+        <field name="standard_price">154</field>
+        <field name="fruits_compare_price">250</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Crisp and sweet imported red apples.</field>
+    </record>
+    <record id="demo_mango" model="product.product">
+        <field name="name">Mango (Himsagar)</field>
+        <field name="list_price">150</field>
+        <field name="standard_price">105</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Seasonal Rajshahi Himsagar mango. Currently out of season.</field>
+    </record>
+    <record id="demo_banana" model="product.product">
+        <field name="name">Banana (Sagor)</field>
+        <field name="list_price">120</field>
+        <field name="standard_price">84</field>
+        <field name="fruits_compare_price">140</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_dozen"/>
+        <field name="uom_po_id" ref="uom.product_uom_dozen"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 dozen</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Ripe Sagor bananas, sold by the dozen.</field>
+    </record>
+    <record id="demo_orange" model="product.product">
+        <field name="name">Malta Orange</field>
+        <field name="list_price">260</field>
+        <field name="standard_price">182</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Juicy green malta, rich in vitamin C.</field>
+    </record>
+    <record id="demo_grapes" model="product.product">
+        <field name="name">Green Grapes</field>
+        <field name="list_price">420</field>
+        <field name="standard_price">294</field>
+        <field name="fruits_compare_price">480</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Seedless imported green grapes.</field>
+    </record>
+    <record id="demo_watermelon" model="product.product">
+        <field name="name">Watermelon</field>
+        <field name="list_price">350</field>
+        <field name="standard_price">245</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 piece (4-5 kg)</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Sweet red watermelon, one whole piece.</field>
+    </record>
+    <record id="demo_pomegranate" model="product.product">
+        <field name="name">Pomegranate</field>
+        <field name="list_price">480</field>
+        <field name="standard_price">336</field>
+        <field name="fruits_compare_price">520</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Deep red Kandhari pomegranate. Limited stock.</field>
+    </record>
+    <record id="demo_guava" model="product.product">
+        <field name="name">Thai Guava</field>
+        <field name="list_price">110</field>
+        <field name="standard_price">77</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Crunchy Thai guava.</field>
+    </record>
+    <record id="demo_strawberry" model="product.product">
+        <field name="name">Strawberry Box</field>
+        <field name="list_price">300</field>
+        <field name="standard_price">210</field>
+        <field name="fruits_compare_price">350</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">Box (250 g)</field>
+        <field name="fruits_category_id" ref="category_fruits"/>
+        <field name="fruits_description">Fresh local strawberries, 250 g box.</field>
+    </record>
+    <record id="demo_tomato" model="product.product">
+        <field name="name">Tomato</field>
+        <field name="list_price">80</field>
+        <field name="standard_price">56</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_vegetables"/>
+        <field name="fruits_description">Farm fresh red tomatoes.</field>
+    </record>
+    <record id="demo_potato" model="product.product">
+        <field name="name">Potato (Diamond)</field>
+        <field name="list_price">55</field>
+        <field name="standard_price">38</field>
+        <field name="fruits_compare_price">60</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_vegetables"/>
+        <field name="fruits_description">Diamond potatoes, cleaned and sorted.</field>
+    </record>
+    <record id="demo_onion" model="product.product">
+        <field name="name">Onion (Local)</field>
+        <field name="list_price">95</field>
+        <field name="standard_price">66</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_vegetables"/>
+        <field name="fruits_description">Local deshi onion.</field>
+    </record>
+    <record id="demo_carrot" model="product.product">
+        <field name="name">Carrot</field>
+        <field name="list_price">90</field>
+        <field name="standard_price">63</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_vegetables"/>
+        <field name="fruits_description">Sweet orange carrots.</field>
+    </record>
+    <record id="demo_cucumber" model="product.product">
+        <field name="name">Cucumber</field>
+        <field name="list_price">70</field>
+        <field name="standard_price">49</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_vegetables"/>
+        <field name="fruits_description">Fresh green cucumber for salad.</field>
+    </record>
+    <record id="demo_broccoli" model="product.product">
+        <field name="name">Broccoli</field>
+        <field name="list_price">120</field>
+        <field name="standard_price">84</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 piece</field>
+        <field name="fruits_category_id" ref="category_vegetables"/>
+        <field name="fruits_description">Fresh broccoli head. Only a few left.</field>
+    </record>
+    <record id="demo_green_chili" model="product.product">
+        <field name="name">Green Chili</field>
+        <field name="list_price">160</field>
+        <field name="standard_price">112</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 kg</field>
+        <field name="fruits_category_id" ref="category_vegetables"/>
+        <field name="fruits_description">Hot green chili.</field>
+    </record>
+    <record id="demo_spinach" model="product.product">
+        <field name="name">Spinach (Palong Shak)</field>
+        <field name="list_price">30</field>
+        <field name="standard_price">21</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 bunch</field>
+        <field name="fruits_category_id" ref="category_greens"/>
+        <field name="fruits_description">Tender palong shak, one bunch.</field>
+    </record>
+    <record id="demo_red_amaranth" model="product.product">
+        <field name="name">Red Amaranth (Lal Shak)</field>
+        <field name="list_price">25</field>
+        <field name="standard_price">18</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 bunch</field>
+        <field name="fruits_category_id" ref="category_greens"/>
+        <field name="fruits_description">Fresh lal shak, one bunch.</field>
+    </record>
+    <record id="demo_coriander" model="product.product">
+        <field name="name">Coriander Leaves</field>
+        <field name="list_price">20</field>
+        <field name="standard_price">14</field>
+        <field name="fruits_compare_price">25</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">1 bunch (100 g)</field>
+        <field name="fruits_category_id" ref="category_greens"/>
+        <field name="fruits_description">Aromatic dhonia pata.</field>
+    </record>
+    <record id="demo_lemon" model="product.product">
+        <field name="name">Lemon (Kagoji)</field>
+        <field name="list_price">60</field>
+        <field name="standard_price">42</field>
+        <field name="is_storable" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="True"/>
+        <field name="fruits_unit_label">Hali (4 pcs)</field>
+        <field name="fruits_category_id" ref="category_greens"/>
+        <field name="fruits_description">Kagoji lemon, 4 pieces per hali.</field>
+    </record>
+    <!-- Not published: must not appear on the page -->
+    <record id="demo_hidden_jackfruit" model="product.product">
+        <field name="name">Jackfruit (coming soon)</field>
+        <field name="list_price">250</field>
+        <field name="is_storable" eval="True"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="fruits_published" eval="False"/>
+        <field name="fruits_category_id" ref="category_fruits"/>
+    </record>
+
+    <!-- Stock (products with 0 show as "Out of stock") -->
+    <record id="demo_quant_apple" model="stock.quant">
+        <field name="product_id" ref="demo_apple"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">50</field>
+    </record>
+    <record id="demo_quant_banana" model="stock.quant">
+        <field name="product_id" ref="demo_banana"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">40</field>
+    </record>
+    <record id="demo_quant_orange" model="stock.quant">
+        <field name="product_id" ref="demo_orange"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">35</field>
+    </record>
+    <record id="demo_quant_grapes" model="stock.quant">
+        <field name="product_id" ref="demo_grapes"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">18</field>
+    </record>
+    <record id="demo_quant_watermelon" model="stock.quant">
+        <field name="product_id" ref="demo_watermelon"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">12</field>
+    </record>
+    <record id="demo_quant_pomegranate" model="stock.quant">
+        <field name="product_id" ref="demo_pomegranate"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">6</field>
+    </record>
+    <record id="demo_quant_guava" model="stock.quant">
+        <field name="product_id" ref="demo_guava"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">45</field>
+    </record>
+    <record id="demo_quant_tomato" model="stock.quant">
+        <field name="product_id" ref="demo_tomato"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">30</field>
+    </record>
+    <record id="demo_quant_potato" model="stock.quant">
+        <field name="product_id" ref="demo_potato"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">200</field>
+    </record>
+    <record id="demo_quant_onion" model="stock.quant">
+        <field name="product_id" ref="demo_onion"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">150</field>
+    </record>
+    <record id="demo_quant_carrot" model="stock.quant">
+        <field name="product_id" ref="demo_carrot"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">60</field>
+    </record>
+    <record id="demo_quant_cucumber" model="stock.quant">
+        <field name="product_id" ref="demo_cucumber"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">40</field>
+    </record>
+    <record id="demo_quant_broccoli" model="stock.quant">
+        <field name="product_id" ref="demo_broccoli"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">3</field>
+    </record>
+    <record id="demo_quant_green_chili" model="stock.quant">
+        <field name="product_id" ref="demo_green_chili"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">20</field>
+    </record>
+    <record id="demo_quant_spinach" model="stock.quant">
+        <field name="product_id" ref="demo_spinach"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">80</field>
+    </record>
+    <record id="demo_quant_red_amaranth" model="stock.quant">
+        <field name="product_id" ref="demo_red_amaranth"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">70</field>
+    </record>
+    <record id="demo_quant_coriander" model="stock.quant">
+        <field name="product_id" ref="demo_coriander"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">90</field>
+    </record>
+    <record id="demo_quant_lemon" model="stock.quant">
+        <field name="product_id" ref="demo_lemon"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">50</field>
+    </record>
+    <function model="stock.quant" name="action_apply_inventory">
+        <value eval="[ref('demo_quant_apple'), ref('demo_quant_banana'), ref('demo_quant_orange'), ref('demo_quant_grapes'), ref('demo_quant_watermelon'), ref('demo_quant_pomegranate'), ref('demo_quant_guava'), ref('demo_quant_tomato'), ref('demo_quant_potato'), ref('demo_quant_onion'), ref('demo_quant_carrot'), ref('demo_quant_cucumber'), ref('demo_quant_broccoli'), ref('demo_quant_green_chili'), ref('demo_quant_spinach'), ref('demo_quant_red_amaranth'), ref('demo_quant_coriander'), ref('demo_quant_lemon')]"/>
+    </function>
+
+    <!-- Customers -->
+    <record id="demo_customer_rahim" model="res.partner">
+        <field name="name">Abdur Rahim</field>
+        <field name="phone">01711000001</field>
+        <field name="street">House 12, Road 5, Dhanmondi</field>
+        <field name="city">Dhaka</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="email">rahim@example.com</field>
+    </record>
+    <record id="demo_customer_nusrat" model="res.partner">
+        <field name="name">Nusrat Jahan</field>
+        <field name="phone">01811000002</field>
+        <field name="street">Flat 4B, Gulshan Avenue</field>
+        <field name="city">Dhaka</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="email">nusrat@example.com</field>
+    </record>
+    <record id="demo_customer_karim" model="res.partner">
+        <field name="name">Karim Uddin</field>
+        <field name="phone">01911000003</field>
+        <field name="street">Sector 7, Uttara</field>
+        <field name="city">Dhaka</field>
+        <field name="country_id" ref="base.bd"/>
+    </record>
+    <record id="demo_customer_fatema" model="res.partner">
+        <field name="name">Fatema Begum</field>
+        <field name="phone">01611000004</field>
+        <field name="street">Mirpur DOHS, Lane 3</field>
+        <field name="city">Dhaka</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="email">fatema@example.com</field>
+    </record>
+    <record id="demo_customer_tanvir" model="res.partner">
+        <field name="name">Tanvir Hasan</field>
+        <field name="phone">01511000005</field>
+        <field name="street">Agrabad C/A</field>
+        <field name="city">Chattogram</field>
+        <field name="country_id" ref="base.bd"/>
+    </record>
+    <record id="demo_customer_sadia" model="res.partner">
+        <field name="name">Sadia Islam</field>
+        <field name="phone">01311000006</field>
+        <field name="street">Bashundhara R/A, Block C</field>
+        <field name="city">Dhaka</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="email">sadia@example.com</field>
+    </record>
+    <record id="demo_customer_imran" model="res.partner">
+        <field name="name">Imran Hossain</field>
+        <field name="phone">01711000007</field>
+        <field name="street">Zindabazar</field>
+        <field name="city">Sylhet</field>
+        <field name="country_id" ref="base.bd"/>
+    </record>
+    <record id="demo_customer_hotel" model="res.partner">
+        <field name="name">Green Leaf Restaurant</field>
+        <field name="is_company" eval="True"/>
+        <field name="phone">01711000008</field>
+        <field name="street">Banani Road 11</field>
+        <field name="city">Dhaka</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="email">orders@greenleaf.example.com</field>
+    </record>
+
+    <!-- Web orders placed from the fruits page -->
+    <record id="demo_order_01" model="sale.order">
+        <field name="partner_id" ref="demo_customer_rahim"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">House 12, Road 5, Dhanmondi, Dhaka</field>
+        <field name="client_order_ref">Web: 01711000001</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_apple'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_banana'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_potato'), 'product_uom_qty': 5})]"/>
+    </record>
+    <record id="demo_order_02" model="sale.order">
+        <field name="partner_id" ref="demo_customer_nusrat"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Flat 4B, Gulshan Avenue, Dhaka</field>
+        <field name="client_order_ref">Web: 01811000002</field>
+        <field name="note">Please deliver before 10 am.</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_grapes'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_orange'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_coriander'), 'product_uom_qty': 2})]"/>
+    </record>
+    <record id="demo_order_03" model="sale.order">
+        <field name="partner_id" ref="demo_customer_hotel"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Banani Road 11, Dhaka</field>
+        <field name="client_order_ref">Web: 01711000008</field>
+        <field name="note">Weekly restaurant supply.</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_tomato'), 'product_uom_qty': 10}),
+            (0, 0, {'product_id': ref('demo_onion'), 'product_uom_qty': 15}),
+            (0, 0, {'product_id': ref('demo_potato'), 'product_uom_qty': 20}),
+            (0, 0, {'product_id': ref('demo_green_chili'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_coriander'), 'product_uom_qty': 10})]"/>
+    </record>
+    <record id="demo_order_04" model="sale.order">
+        <field name="partner_id" ref="demo_customer_karim"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Sector 7, Uttara, Dhaka</field>
+        <field name="client_order_ref">Web: 01911000003</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_watermelon'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_guava'), 'product_uom_qty': 2})]"/>
+    </record>
+    <record id="demo_order_05" model="sale.order">
+        <field name="partner_id" ref="demo_customer_fatema"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Mirpur DOHS, Lane 3, Dhaka</field>
+        <field name="client_order_ref">Web: 01611000004</field>
+        <field name="note">Call before arrival.</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_spinach'), 'product_uom_qty': 3}),
+            (0, 0, {'product_id': ref('demo_red_amaranth'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_carrot'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_cucumber'), 'product_uom_qty': 1})]"/>
+    </record>
+    <record id="demo_order_06" model="sale.order">
+        <field name="partner_id" ref="demo_customer_hotel"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Banani Road 11, Dhaka</field>
+        <field name="client_order_ref">Web: 01711000008</field>
+        <field name="note">Weekly restaurant supply.</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_tomato'), 'product_uom_qty': 8}),
+            (0, 0, {'product_id': ref('demo_onion'), 'product_uom_qty': 10}),
+            (0, 0, {'product_id': ref('demo_carrot'), 'product_uom_qty': 5}),
+            (0, 0, {'product_id': ref('demo_lemon'), 'product_uom_qty': 5})]"/>
+    </record>
+    <record id="demo_order_07" model="sale.order">
+        <field name="partner_id" ref="demo_customer_tanvir"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Agrabad C/A, Chattogram</field>
+        <field name="client_order_ref">Web: 01511000005</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_apple'), 'product_uom_qty': 3}),
+            (0, 0, {'product_id': ref('demo_pomegranate'), 'product_uom_qty': 1})]"/>
+    </record>
+    <record id="demo_order_08" model="sale.order">
+        <field name="partner_id" ref="demo_customer_sadia"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Bashundhara R/A, Block C, Dhaka</field>
+        <field name="client_order_ref">Web: 01311000006</field>
+        <field name="note">Gift for parents.</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_grapes'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_apple'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_orange'), 'product_uom_qty': 2})]"/>
+    </record>
+    <record id="demo_order_09" model="sale.order">
+        <field name="partner_id" ref="demo_customer_rahim"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">House 12, Road 5, Dhanmondi, Dhaka</field>
+        <field name="client_order_ref">Web: 01711000001</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_potato'), 'product_uom_qty': 3}),
+            (0, 0, {'product_id': ref('demo_onion'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_tomato'), 'product_uom_qty': 2})]"/>
+    </record>
+    <record id="demo_order_10" model="sale.order">
+        <field name="partner_id" ref="demo_customer_imran"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Zindabazar, Sylhet</field>
+        <field name="client_order_ref">Web: 01711000007</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_banana'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_guava'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_lemon'), 'product_uom_qty': 2})]"/>
+    </record>
+    <record id="demo_order_11" model="sale.order">
+        <field name="partner_id" ref="demo_customer_nusrat"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Flat 4B, Gulshan Avenue, Dhaka</field>
+        <field name="client_order_ref">Web: 01811000002</field>
+        <field name="note">Leave at reception.</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_broccoli'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_carrot'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_cucumber'), 'product_uom_qty': 2})]"/>
+    </record>
+    <record id="demo_order_12" model="sale.order">
+        <field name="partner_id" ref="demo_customer_karim"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Sector 7, Uttara, Dhaka</field>
+        <field name="client_order_ref">Web: 01911000003</field>
+        <field name="note">Abandoned cart</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_watermelon'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_apple'), 'product_uom_qty': 1})]"/>
+    </record>
+    <record id="demo_order_13" model="sale.order">
+        <field name="partner_id" ref="demo_customer_fatema"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Mirpur DOHS, Lane 3, Dhaka</field>
+        <field name="client_order_ref">Web: 01611000004</field>
+        <field name="note">Abandoned cart</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_pomegranate'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_grapes'), 'product_uom_qty': 1})]"/>
+    </record>
+    <record id="demo_order_14" model="sale.order">
+        <field name="partner_id" ref="demo_customer_sadia"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Bashundhara R/A, Block C, Dhaka</field>
+        <field name="client_order_ref">Web: 01311000006</field>
+        <field name="note">Abandoned cart</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_spinach'), 'product_uom_qty': 2}),
+            (0, 0, {'product_id': ref('demo_coriander'), 'product_uom_qty': 1}),
+            (0, 0, {'product_id': ref('demo_green_chili'), 'product_uom_qty': 1})]"/>
+    </record>
+    <record id="demo_order_15" model="sale.order">
+        <field name="partner_id" ref="demo_customer_tanvir"/>
+        <field name="fruits_web_order" eval="True"/>
+        <field name="fruits_delivery_address">Agrabad C/A, Chattogram</field>
+        <field name="client_order_ref">Web: 01511000005</field>
+        <field name="note">Customer cancelled by phone.</field>
+        <field name="order_line" eval="[(0, 0, {'product_id': ref('demo_orange'), 'product_uom_qty': 3}),
+            (0, 0, {'product_id': ref('demo_banana'), 'product_uom_qty': 1})]"/>
+    </record>
+
+    <!-- Move the orders to their stage: confirm, deliver, invoice, pay -->
+    <function model="sale.order" name="_fruits_demo_process">
+        <value eval="[
+            (ref('demo_order_01'), 'paid', 20),
+            (ref('demo_order_02'), 'paid', 18),
+            (ref('demo_order_03'), 'paid', 15),
+            (ref('demo_order_04'), 'paid', 12),
+            (ref('demo_order_05'), 'paid', 10),
+            (ref('demo_order_06'), 'invoiced', 8),
+            (ref('demo_order_07'), 'invoiced', 6),
+            (ref('demo_order_08'), 'delivered', 4),
+            (ref('demo_order_09'), 'delivered', 3),
+            (ref('demo_order_10'), 'confirmed', 1),
+            (ref('demo_order_11'), 'confirmed', 0),
+            (ref('demo_order_12'), 'cart', 2),
+            (ref('demo_order_13'), 'cart', 1),
+            (ref('demo_order_14'), 'cart', 0),
+            (ref('demo_order_15'), 'cancel', 9),
+        ]"/>
+    </function>
+</odoo>

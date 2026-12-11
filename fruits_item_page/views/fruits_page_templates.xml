@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="fruits_page" name="Fruits Page">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'fruits_page'"/>
+            <div id="wrap" class="o_fruits_page"
+                 t-att-data-currency-symbol="currency.symbol"
+                 t-att-data-currency-position="currency.position"
+                 t-att-data-currency-decimals="str(currency.decimal_places)"
+                 t-att-data-whatsapp="whatsapp_number or ''">
+
+                <!-- Top bar -->
+                <div t-if="delivery_note" class="fip-topbar">
+                    <div class="container"><i class="fa fa-truck me-2"/><t t-esc="delivery_note"/></div>
+                </div>
+
+                <!-- Hero -->
+                <section class="fip-hero">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-7">
+                                <span class="fip-hero-tag"><i class="fa fa-leaf me-1"/> 100% Fresh</span>
+                                <h1 class="fip-hero-title" t-esc="hero_title"/>
+                                <p class="fip-hero-sub" t-if="hero_subtitle" t-esc="hero_subtitle"/>
+                                <div class="fip-search">
+                                    <i class="fa fa-search"/>
+                                    <input type="search" class="fip-search-input" placeholder="Search fruits, vegetables..."/>
+                                </div>
+                            </div>
+                            <div class="col-lg-5 d-none d-lg-block text-center">
+                                <div class="fip-hero-art">
+                                    <span>🍎</span><span>🥭</span><span>🍇</span><span>🥕</span><span>🍊</span><span>🥦</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="fip-shop container">
+                    <!-- Categories -->
+                    <div class="fip-cats">
+                        <button type="button" class="fip-cat active" data-category="0">
+                            All <span class="fip-cat-count" t-esc="len(products)"/>
+                        </button>
+                        <t t-foreach="categories" t-as="cat">
+                            <button type="button" class="fip-cat" t-att-data-category="cat.id">
+                                <img t-if="cat.image" t-att-src="'/web/image/fruits.category/%s/image' % cat.id" alt=""/>
+                                <t t-esc="cat.name"/>
+                                <span class="fip-cat-count" t-esc="category_counts.get(cat.id, 0)"/>
+                            </button>
+                        </t>
+                    </div>
+
+                    <div class="fip-toolbar">
+                        <span class="fip-result-count"><b class="fip-visible-count" t-esc="len(products)"/> products</span>
+                        <select class="form-select fip-sort">
+                            <option value="default">Default sorting</option>
+                            <option value="price_asc">Price: low to high</option>
+                            <option value="price_desc">Price: high to low</option>
+                            <option value="name_asc">Name A-Z</option>
+                            <option value="name_desc">Name Z-A</option>
+                            <option value="discount">Biggest discount</option>
+                            <option value="stock">In stock first</option>
+                        </select>
+                    </div>
+
+                    <!-- Product grid -->
+                    <div class="fip-grid">
+                        <t t-foreach="products" t-as="p">
+                            <div t-attf-class="fip-card #{'' if p['in_stock'] else 'fip-out'}"
+                                 t-att-data-id="p['id']"
+                                 t-att-data-name="p['name']"
+                                 t-att-data-price="p['price']"
+                                 t-att-data-discount="str(p['discount_pct'])"
+                                 t-att-data-stock="'1' if p['in_stock'] else '0'"
+                                 t-att-data-index="str(p_index)"
+                                 t-att-data-category="str(p['category_id'])">
+                                <div class="fip-card-img">
+                                    <img t-att-src="p['image_url']" t-att-alt="p['name']" loading="lazy"/>
+                                    <span t-if="p['discount_pct']" class="fip-badge fip-badge-sale">-<t t-esc="p['discount_pct']"/>%</span>
+                                    <span t-if="not p['in_stock']" class="fip-badge fip-badge-out">Out of stock</span>
+                                </div>
+                                <div class="fip-card-body">
+                                    <div class="fip-card-cat" t-esc="p['category']"/>
+                                    <h3 class="fip-card-name" t-esc="p['name']"/>
+                                    <div class="fip-card-unit" t-esc="p['unit']"/>
+                                    <div class="fip-card-foot">
+                                        <div class="fip-price">
+                                            <span class="fip-price-now" t-esc="p['price_fmt']"/>
+                                            <del t-if="p['compare_price']" class="fip-price-old" t-esc="p['compare_price_fmt']"/>
+                                        </div>
+                                        <a t-if="p['whatsapp_url']" class="fip-wa-card" t-att-href="p['whatsapp_url']"
+                                           target="_blank" rel="noopener" title="Order on WhatsApp">
+                                            <i class="fa fa-whatsapp"/>
+                                        </a>
+                                        <button type="button" class="fip-add" t-att-disabled="None if p['in_stock'] else 'disabled'"
+                                                t-att-title="'Add to cart' if p['in_stock'] else 'Out of stock'">
+                                            <i class="fa fa-plus"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <div t-attf-class="fip-empty #{'' if not products else 'd-none'}">
+                        <div class="fs-1">🧺</div>
+                        <p>No products found.</p>
+                    </div>
+                </section>
+
+                <!-- Product modal -->
+                <div class="fip-overlay fip-modal-wrap d-none">
+                    <div class="fip-modal" role="dialog" aria-modal="true">
+                        <button type="button" class="fip-close" aria-label="Close">×</button>
+                        <div class="fip-modal-content"/>
+                    </div>
+                </div>
+
+                <!-- Cart drawer -->
+                <div class="fip-overlay fip-drawer-wrap d-none">
+                    <aside class="fip-drawer">
+                        <div class="fip-drawer-head">
+                            <h4><i class="fa fa-shopping-basket me-2"/>Your Cart</h4>
+                            <button type="button" class="fip-close" aria-label="Close">×</button>
+                        </div>
+                        <div class="fip-drawer-body">
+                            <div class="fip-cart-lines"/>
+                            <form class="fip-checkout d-none" novalidate="novalidate">
+                                <h5>Delivery details</h5>
+                                <input class="form-control" name="name" placeholder="Full name *" required="required" maxlength="128"
+                                       t-att-value="partner and partner.name or ''"/>
+                                <input class="form-control" name="phone" type="tel" placeholder="Phone number *" required="required" maxlength="32"
+                                       t-att-value="partner and partner.phone or ''"/>
+                                <textarea class="form-control" name="address" rows="2" placeholder="Delivery address *" required="required" maxlength="1000"
+                                          t-esc="partner and partner.contact_address or ''"/>
+                                <textarea class="form-control" name="note" rows="2" placeholder="Note (optional)" maxlength="1000"/>
+                                <div class="fip-form-error d-none"/>
+                            </form>
+                            <div class="fip-success d-none"/>
+                        </div>
+                        <div class="fip-drawer-foot">
+                            <div class="fip-total-row"><span>Total</span><b class="fip-total">0</b></div>
+                            <button type="button" class="btn fip-btn fip-btn-checkout w-100" disabled="disabled">Checkout</button>
+                            <button type="button" class="btn fip-btn fip-btn-order w-100 d-none">
+                                <i class="fa fa-whatsapp me-2"/>Confirm Order
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Floating buttons -->
+                <button type="button" class="fip-cart-fab" aria-label="Cart">
+                    <i class="fa fa-shopping-basket"/>
+                    <span class="fip-cart-count">0</span>
+                </button>
+                <a t-if="whatsapp_chat_url" class="fip-wa-fab" target="_blank" rel="noopener"
+                   t-att-href="whatsapp_chat_url" aria-label="Chat on WhatsApp" title="Chat with us on WhatsApp">
+                    <i class="fa fa-whatsapp"/>
+                    <span class="fip-wa-fab-label">Chat with us</span>
+                </a>
+            </div>
+        </t>
+    </template>
+</odoo>

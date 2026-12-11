@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_wsb_monthly_summary_list" model="ir.ui.view">
+        <field name="name">wsb.monthly.summary.list</field>
+        <field name="model">wsb.monthly.summary</field>
+        <field name="arch" type="xml">
+            <list string="Monthly Summary"
+                  decoration-danger="flag == 'critical'"
+                  decoration-warning="flag == 'needs_attention'"
+                  decoration-success="flag == 'ok'">
+                <field name="sequence" optional="show" string="#"
+                       widget="handle"/>
+                <field name="teacher_id" string="Teacher"/>
+                <field name="category" string="Category" widget="badge"/>
+                <field name="month_year_label" string="Month"/>
+                <field name="attendance_pct" string="A %" widget="percentage"/>
+                <field name="involvement_pct" string="I %" widget="percentage"/>
+                <field name="development_pct" string="D %" widget="percentage"/>
+                <field name="student_outcome_pct" string="S %" widget="percentage"/>
+                <field name="composite_pct" string="Composite %" widget="percentage"/>
+                <field name="flag" string="Flag" widget="badge"
+                       decoration-success="flag == 'ok'"
+                       decoration-warning="flag == 'needs_attention'"
+                       decoration-danger="flag == 'critical'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_wsb_monthly_summary_form" model="ir.ui.view">
+        <field name="name">wsb.monthly.summary.form</field>
+        <field name="model">wsb.monthly.summary</field>
+        <field name="arch" type="xml">
+            <form string="Monthly Summary">
+                <header>
+                    <button name="action_recompute_from_performance"
+                            type="object"
+                            string="↺ Sync from Performance Tracker"
+                            class="btn-secondary"/>
+                    <field name="flag" widget="statusbar"
+                           statusbar_visible="ok,needs_attention,critical"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info mb-3">
+                        <i class="fa fa-info-circle"/>
+                        <strong> MONTHLY SUMMARY — Data Layer</strong>
+                        This sheet pulls each teacher's monthly score. 
+                        Dashboard reads from here.
+                    </div>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="teacher_id"
+                                   options="{'no_create': True}"/>
+                        </h2>
+                        <div class="o_row">
+                            <field name="month_year_label" readonly="1"
+                                   class="text-muted"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="month"/>
+                            <field name="year"/>
+                            <field name="working_days"/>
+                            <field name="days_present"/>
+                            <field name="days_absent"/>
+                            <field name="observation_count" readonly="1"/>
+                        </group>
+                        <group string="Score Columns">
+                            <field name="attendance_pct" string="A % — Attendance / Arrival"/>
+                            <field name="involvement_pct" string="I % — Involvement"/>
+                            <field name="development_pct" string="D % — Development"/>
+                            <field name="student_outcome_pct" string="S % — Student Outcome"/>
+                            <field name="composite_pct" string="Composite %" readonly="1"/>
+                            <field name="flag" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"
+                               placeholder="Notes about this teacher's month…"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_wsb_monthly_summary_search" model="ir.ui.view">
+        <field name="name">wsb.monthly.summary.search</field>
+        <field name="model">wsb.monthly.summary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="teacher_id"/>
+                <field name="month"/>
+                <filter string="Needs Attention" name="attention"
+                        domain="[('flag','=','needs_attention')]"/>
+                <filter string="Critical" name="critical"
+                        domain="[('flag','=','critical')]"/>
+                <filter string="OK" name="ok"
+                        domain="[('flag','=','ok')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Teacher" name="by_teacher"
+                            context="{'group_by': 'teacher_id'}"/>
+                    <filter string="Month" name="by_month"
+                            context="{'group_by': 'month_year_label'}"/>
+                    <filter string="Category" name="by_category"
+                            context="{'group_by': 'category'}"/>
+                    <filter string="Flag" name="by_flag"
+                            context="{'group_by': 'flag'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wsb_monthly_summary" model="ir.actions.act_window">
+        <field name="name">Monthly Summary</field>
+        <field name="res_model">wsb.monthly.summary</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No monthly summaries yet.
+            </p>
+        </field>
+    </record>
+
+</odoo>

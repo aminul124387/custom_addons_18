@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fruits_category_user,fruits.category user,model_fruits_category,base.group_user,1,0,0,0
+access_fruits_category_manager,fruits.category manager,model_fruits_category,sales_team.group_sale_manager,1,1,1,1
+access_fruits_category_public,fruits.category public,model_fruits_category,base.group_public,1,0,0,0
+access_fruits_category_portal,fruits.category portal,model_fruits_category,base.group_portal,1,0,0,0

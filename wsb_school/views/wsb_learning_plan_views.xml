@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ✅ TREE VIEW -->
+    <record id="view_wsb_learning_plan_list" model="ir.ui.view">
+        <field name="name">wsb.learning.plan.list</field>
+        <field name="model">wsb.learning.plan</field>
+        <field name="arch" type="xml">
+            <list string="Learning Plans"
+                  decoration-success="state == 'active'"
+                  decoration-muted="state == 'closed'">
+
+                <field name="student_id"/>
+                <field name="grade"/>
+                <field name="hrt_id"/>
+                <field name="month_year_label"/>
+                <field name="task_total"/>
+                <field name="task_completed"/>
+                <field name="task_completion_pct" widget="percentage"/>
+                <field name="mastery_m"/>
+                <field name="mastery_d"/>
+                <field name="mastery_np"/>
+                <field name="mastery_ny"/>
+                <field name="mastery_r"/>
+                <field name="mentoring_sessions"/>
+                <field name="help_raised"/>
+                <field name="help_resolved"/>
+                <field name="points_month"/>
+                <field name="points_ytd"/>
+
+                <field name="state"
+                       widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'draft'"
+                       decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ✅ FORM VIEW -->
+    <record id="view_wsb_learning_plan_form" model="ir.ui.view">
+        <field name="name">wsb.learning.plan.form</field>
+        <field name="model">wsb.learning.plan</field>
+        <field name="arch" type="xml">
+            <form string="Personalized Learning Plan">
+
+                <header>
+                    <button name="action_activate" type="object"
+                            string="Activate Plan"
+                            invisible="state != 'draft'"
+                            class="btn-primary"/>
+                    <button name="action_close" type="object"
+                            string="Close Plan"
+                            invisible="state == 'closed'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,closed"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h2>
+                            <field name="student_id"/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="month"/>
+                            <field name="year"/>
+                            <field name="grade" readonly="1"/>
+                            <field name="hrt_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="points_month"/>
+                            <field name="points_ytd"/>
+                            <field name="mentoring_sessions"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Tasks">
+                            <field name="task_ids">
+
+                                <!-- ✅ Odoo 18: use list -->
+                                <list editable="bottom"
+                                      decoration-success="student_status == 'completed'"
+                                      decoration-danger="student_status == 'overdue'"
+                                      decoration-warning="help_required == True">
+
+                                    <!-- ✅ REQUIRED for decoration -->
+                                    <field name="student_status" invisible="1"/>
+
+                                    <field name="task_number"/>
+                                    <field name="week"/>
+                                    <field name="subject_id"/>
+                                    <field name="task_category"/>
+                                    <field name="task_title"/>
+                                    <field name="due_date"/>
+
+                                    <field name="student_status"
+                                           widget="badge"
+                                           decoration-success="student_status == 'completed'"
+                                           decoration-danger="student_status == 'overdue'"
+                                           decoration-warning="student_status == 'in_progress'"/>
+
+                                    <field name="help_required"/>
+                                    <field name="helped_by"/>
+                                    <field name="points_awarded"/>
+                                </list>
+
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ✅ SEARCH -->
+    <record id="view_wsb_learning_plan_search" model="ir.ui.view">
+        <field name="name">wsb.learning.plan.search</field>
+        <field name="model">wsb.learning.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="hrt_id"/>
+
+                <filter name="active" string="Active"
+                        domain="[('state','=','active')]"/>
+                <filter name="draft" string="Draft"
+                        domain="[('state','=','draft')]"/>
+            </search>
+        </field>
+    </record>
+
+
+    <!-- ✅ ACTION -->
+    <record id="action_wsb_learning_plan" model="ir.actions.act_window">
+        <field name="name">Learning Plans</field>
+        <field name="res_model">wsb.learning.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

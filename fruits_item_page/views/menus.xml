@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_open_fruits_page" model="ir.actions.act_url">
+        <field name="name">Fruits Page</field>
+        <field name="url">/fruits</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_fruits_root" name="Fruits Page" sequence="45"
+              web_icon="fruits_item_page,static/description/icon.png"
+              groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_fruits_orders" name="Orders" parent="menu_fruits_root" action="fruits_order_action" sequence="1"/>
+    <menuitem id="menu_fruits_products" name="Products" parent="menu_fruits_root" action="fruits_product_action" sequence="2"/>
+    <menuitem id="menu_fruits_config" name="Configuration" parent="menu_fruits_root" sequence="90"
+              groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_fruits_categories" name="Categories" parent="menu_fruits_config" action="fruits_category_action" sequence="1"/>
+    <menuitem id="menu_fruits_settings" name="Settings" parent="menu_fruits_config" action="fruits_settings_action" sequence="2"/>
+    <menuitem id="menu_fruits_open_page" name="Open Website Page" parent="menu_fruits_root" action="action_open_fruits_page" sequence="95"/>
+
+</odoo>

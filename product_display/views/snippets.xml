@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="snippet_products"
+              inherit_id="website.snippets">
+
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+
+            <t t-snippet="product_display.product_listing_snippet"
+               string="Product Display"
+               group="Content"/>
+
+        </xpath>
+
+    </template>
+
+</odoo>

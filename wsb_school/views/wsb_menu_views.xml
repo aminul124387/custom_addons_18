@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Root Menu ──────────────────────────────────────────────────── -->
+    <menuitem id="menu_wsb_root"
+              name="WSB School"
+              sequence="90"
+              web_icon="wsb_school,static/description/icon.png"/>
+
+    <!-- ── Student Management ────────────────────────────────────────── -->
+    <menuitem id="menu_wsb_students"
+              name="Students"
+              parent="wsb_school.menu_wsb_root"
+              sequence="10"/>
+
+    <menuitem id="menu_wsb_student_list"
+              name="All Students"
+              parent="wsb_school.menu_wsb_students"
+              action="action_wsb_student"
+              sequence="10"/>
+
+    <menuitem id="menu_wsb_learning_plan"
+              name="Learning Plans"
+              parent="wsb_school.menu_wsb_students"
+              action="action_wsb_learning_plan"
+              sequence="20"/>
+
+    <menuitem id="menu_wsb_task"
+              name="All Tasks"
+              parent="wsb_school.menu_wsb_students"
+              action="action_wsb_task"
+              sequence="30"/>
+
+    <menuitem id="menu_wsb_learning_plan_analysis"
+              name="Learning Plan Analysis"
+              parent="wsb_school.menu_wsb_students"
+              action="action_wsb_learning_plan_analysis"
+              sequence="40"/>
+
+    <!-- ── Teachers ──────────────────────────────────────────────────── -->
+    <menuitem id="menu_wsb_teachers"
+              name="Teachers"
+              parent="wsb_school.menu_wsb_root"
+              sequence="20"/>
+
+    <menuitem id="menu_wsb_teacher_list"
+              name="All Staff"
+              parent="menu_wsb_teachers"
+              action="action_wsb_teacher"
+              sequence="10"/>
+
+    <menuitem id="menu_wsb_teacher_performance"
+              name="Performance Tracker"
+              parent="menu_wsb_teachers"
+              action="action_wsb_teacher_performance"
+              sequence="20"/>
+
+    <menuitem id="menu_wsb_teacher_performance_graph"
+              name="Performance Analysis"
+              parent="menu_wsb_teachers"
+              action="action_wsb_teacher_performance_graph"
+              sequence="30"/>
+
+    <menuitem id="menu_wsb_classroom_observation"
+              name="Classroom Observations"
+              parent="menu_wsb_teachers"
+              action="action_wsb_classroom_observation"
+              sequence="40"/>
+
+    <!-- ── Monthly Summary / Dashboard ──────────────────────────────── -->
+    <menuitem id="menu_wsb_reports"
+              name="Reports &amp; Dashboard"
+              parent="wsb_school.menu_wsb_root"
+              sequence="30"/>
+
+    <menuitem id="menu_wsb_monthly_summary"
+              name="Monthly Summary"
+              parent="wsb_school.menu_wsb_reports"
+              action="action_wsb_monthly_summary"
+              sequence="10"/>
+
+    <menuitem id="menu_wsb_monthly_analysis"
+              name="Summary Analysis"
+              parent="wsb_school.menu_wsb_reports"
+              action="action_wsb_monthly_summary_analysis"
+              sequence="20"/>
+
+
+
+    <menuitem id="menu_wsb_report_teacher"
+              name="Teacher Attendance Report"
+              parent="wsb_school.menu_wsb_reports"
+              action="action_wsb_report_teacher"
+              sequence="40"/>
+
+    <!-- ── Configuration ─────────────────────────────────────────────── -->
+    <menuitem id="menu_wsb_config"
+              name="Configuration"
+              parent="wsb_school.menu_wsb_root"
+              sequence="99"
+              groups="wsb_school.group_wsb_admin"/>
+
+    <menuitem id="menu_wsb_subject"
+              name="Subjects"
+              parent="menu_wsb_config"
+              action="action_wsb_subject"
+              sequence="10"/>
+
+    <menuitem id="menu_wsb_grade_config"
+              name="Grade Config"
+              parent="menu_wsb_config"
+              action="action_wsb_grade_config"
+              sequence="20"/>
+
+</odoo>

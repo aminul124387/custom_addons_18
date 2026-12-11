@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Dashboard Action ───────────────────────────────────────────── -->
+    <record id="action_wsb_dashboard" model="ir.actions.act_window">
+        <field name="name">WSB Dashboard</field>
+        <field name="res_model">wsb.student</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+
+    <!-- ── Quick Links for monthly summary graph ──────────────────────── -->
+    <record id="view_wsb_monthly_summary_graph" model="ir.ui.view">
+        <field name="name">wsb.monthly.summary.graph</field>
+        <field name="model">wsb.monthly.summary</field>
+        <field name="arch" type="xml">
+            <graph string="Monthly Composite Scores" type="bar">
+                <field name="teacher_id" type="row"/>
+                <field name="composite_pct" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_wsb_monthly_summary_pivot" model="ir.ui.view">
+        <field name="name">wsb.monthly.summary.pivot</field>
+        <field name="model">wsb.monthly.summary</field>
+        <field name="arch" type="xml">
+            <pivot string="Monthly Summary Pivot">
+                <field name="teacher_id" type="row"/>
+                <field name="month_year_label" type="col"/>
+                <field name="composite_pct" type="measure"/>
+                <field name="attendance_pct" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_wsb_monthly_summary_analysis" model="ir.actions.act_window">
+        <field name="name">Summary Analysis</field>
+        <field name="res_model">wsb.monthly.summary</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+
+    <!-- ── Teacher Performance Graph ─────────────────────────────────── -->
+    <record id="view_wsb_teacher_performance_graph" model="ir.ui.view">
+        <field name="name">wsb.teacher.performance.line.graph</field>
+        <field name="model">wsb.teacher.performance.line</field>
+        <field name="arch" type="xml">
+            <graph string="Teacher Attendance Score %" type="bar">
+                <field name="teacher_id" type="row"/>
+                <field name="score_pct" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_wsb_teacher_performance_graph" model="ir.actions.act_window">
+        <field name="name">Performance Analysis</field>
+        <field name="res_model">wsb.teacher.performance.line</field>
+        <field name="view_mode">graph,list</field>
+    </record>
+
+    <!-- ── Learning Plan Analysis ─────────────────────────────────────── -->
+    <record id="view_wsb_learning_plan_graph" model="ir.ui.view">
+        <field name="name">wsb.learning.plan.graph</field>
+        <field name="model">wsb.learning.plan</field>
+        <field name="arch" type="xml">
+            <graph string="Task Completion by Student" type="bar">
+                <field name="student_id" type="row"/>
+                <field name="task_completion_pct" type="measure"/>
+                <field name="points_ytd" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_wsb_learning_plan_pivot" model="ir.ui.view">
+        <field name="name">wsb.learning.plan.pivot</field>
+        <field name="model">wsb.learning.plan</field>
+        <field name="arch" type="xml">
+            <pivot string="Learning Plan Pivot">
+                <field name="grade" type="row"/>
+                <field name="month_year_label" type="col"/>
+                <field name="task_completion_pct" type="measure"/>
+                <field name="points_month" type="measure"/>
+                <field name="mastery_m" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_wsb_learning_plan_analysis" model="ir.actions.act_window">
+        <field name="name">Learning Plan Analysis</field>
+        <field name="res_model">wsb.learning.plan</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Student Learning Plan Report ──────────────────────────────── -->
+    <template id="report_wsb_student_learning_plan">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="plan">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header -->
+                        <div class="row mb-4">
+                            <div class="col-12 text-center">
+                                <h2 class="text-primary">WSB SCHOOL — PERSONALIZED LEARNING PLAN</h2>
+                                <h4><t t-esc="plan.month_year_label"/></h4>
+                            </div>
+                        </div>
+
+                        <!-- Student Info -->
+                        <div class="row mb-3">
+                            <div class="col-4">
+                                <strong>Student Name:</strong>
+                                <t t-esc="plan.student_id.name"/>
+                            </div>
+                            <div class="col-2">
+                                <strong>Grade:</strong>
+                                <t t-esc="dict(plan.student_id._fields['grade'].selection).get(plan.student_id.grade, '')"/>
+                            </div>
+                            <div class="col-4">
+                                <strong>HRT Name:</strong>
+                                <t t-esc="plan.hrt_id.name or '—'"/>
+                            </div>
+                            <div class="col-2">
+                                <strong>Status:</strong>
+                                <t t-esc="dict(plan._fields['state'].selection).get(plan.state, '')"/>
+                            </div>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="row mb-3 border p-2 bg-light">
+                            <div class="col-3 text-center">
+                                <div class="fw-bold">TASK COMPLETION</div>
+                                <div>
+                                    <t t-esc="plan.task_completed"/> of
+                                    <t t-esc="plan.task_total"/>
+                                    (<t t-esc="'%.0f%%' % plan.task_completion_pct"/>)
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="fw-bold">MASTERY SNAPSHOT</div>
+                                <div>
+                                    M:<t t-esc="plan.mastery_m"/>
+                                    D:<t t-esc="plan.mastery_d"/>
+                                    NP:<t t-esc="plan.mastery_np"/>
+                                    NY:<t t-esc="plan.mastery_ny"/>
+                                    R:<t t-esc="plan.mastery_r"/>
+                                </div>
+                            </div>
+                            <div class="col-2 text-center">
+                                <div class="fw-bold">MENTORING</div>
+                                <div><t t-esc="plan.mentoring_sessions"/> sessions</div>
+                            </div>
+                            <div class="col-3 text-center">
+                                <div class="fw-bold">POINTS</div>
+                                <div>
+                                    Month: <t t-esc="plan.points_month"/> |
+                                    YTD: <t t-esc="plan.points_ytd"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Help Flags -->
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Help Flags:</strong>
+                                <t t-esc="plan.help_raised"/> raised /
+                                <t t-esc="plan.help_resolved"/> resolved
+                            </div>
+                        </div>
+
+                        <!-- Task Table -->
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Week</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Subtype</th>
+                                    <th>Task Title</th>
+                                    <th>Assigned</th>
+                                    <th>Due</th>
+                                    <th>Status</th>
+                                    <th>Outcome</th>
+                                    <th>Help?</th>
+                                    <th>HRT✓</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="plan.task_ids" t-as="task">
+                                    <tr>
+                                        <td><t t-esc="task.task_number"/></td>
+                                        <td><t t-esc="dict(task._fields['week'].selection).get(task.week, '')"/></td>
+                                        <td><t t-esc="task.subject_id.name or '—'"/></td>
+                                        <td><t t-esc="dict(task._fields['task_category'].selection).get(task.task_category, '')"/></td>
+                                        <td><t t-esc="dict(task._fields['task_subtype'].selection).get(task.task_subtype, '')"/></td>
+                                        <td><t t-esc="task.task_title"/></td>
+                                        <td><t t-esc="task.date_assigned"/></td>
+                                        <td><t t-esc="task.due_date"/></td>
+                                        <td><t t-esc="dict(task._fields['student_status'].selection).get(task.student_status, '')"/></td>
+                                        <td><t t-esc="dict(task._fields['outcome'].selection).get(task.outcome, '')"/></td>
+                                        <td><t t-if="task.help_required">Yes</t><t t-else="">No</t></td>
+                                        <td><t t-if="task.hrt_checked">✓</t><t t-else="">—</t></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- HRT Narrative -->
+                        <div class="mt-3 border p-2">
+                            <strong>HRT Monthly Narrative:</strong>
+                            <p><t t-esc="plan.hrt_narrative or 'No narrative entered yet.'"/></p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_wsb_report_student" model="ir.actions.report">
+        <field name="name">Student Learning Plan</field>
+        <field name="model">wsb.learning.plan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">wsb_school.report_wsb_student_learning_plan</field>
+        <field name="report_file">wsb_school.report_wsb_student_learning_plan</field>
+        <field name="binding_model_id" ref="model_wsb_learning_plan"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,43 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wsb_student_admin,wsb.student admin,model_wsb_student,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_student_coordinator,wsb.student coordinator,model_wsb_student,wsb_school.group_wsb_coordinator,1,1,1,1
+access_wsb_student_hrt,wsb.student hrt,model_wsb_student,wsb_school.group_wsb_hrt,1,1,0,0
+access_wsb_student_readonly,wsb.student readonly,model_wsb_student,wsb_school.group_wsb_readonly,1,0,0,0
+
+access_wsb_teacher_admin,wsb.teacher admin,model_wsb_teacher,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_teacher_coordinator,wsb.teacher coordinator,model_wsb_teacher,wsb_school.group_wsb_coordinator,1,1,1,0
+access_wsb_teacher_hrt,wsb.teacher hrt,model_wsb_teacher,wsb_school.group_wsb_hrt,1,0,0,0
+access_wsb_teacher_readonly,wsb.teacher readonly,model_wsb_teacher,wsb_school.group_wsb_readonly,1,0,0,0
+
+access_wsb_subject_admin,wsb.subject admin,model_wsb_subject,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_subject_all,wsb.subject all,model_wsb_subject,base.group_user,1,0,0,0
+
+access_wsb_grade_config_admin,wsb.grade.config admin,model_wsb_grade_config,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_grade_config_all,wsb.grade.config all,model_wsb_grade_config,base.group_user,1,0,0,0
+
+access_wsb_learning_plan_admin,wsb.learning.plan admin,model_wsb_learning_plan,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_learning_plan_coordinator,wsb.learning.plan coordinator,model_wsb_learning_plan,wsb_school.group_wsb_coordinator,1,1,1,1
+access_wsb_learning_plan_hrt,wsb.learning.plan hrt,model_wsb_learning_plan,wsb_school.group_wsb_hrt,1,1,1,0
+access_wsb_learning_plan_readonly,wsb.learning.plan readonly,model_wsb_learning_plan,wsb_school.group_wsb_readonly,1,0,0,0
+
+access_wsb_task_admin,wsb.task admin,model_wsb_task,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_task_coordinator,wsb.task coordinator,model_wsb_task,wsb_school.group_wsb_coordinator,1,1,1,1
+access_wsb_task_hrt,wsb.task hrt,model_wsb_task,wsb_school.group_wsb_hrt,1,1,1,0
+access_wsb_task_readonly,wsb.task readonly,model_wsb_task,wsb_school.group_wsb_readonly,1,0,0,0
+
+access_wsb_classroom_observation_admin,wsb.classroom.observation admin,model_wsb_classroom_observation,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_classroom_observation_coordinator,wsb.classroom.observation coordinator,model_wsb_classroom_observation,wsb_school.group_wsb_coordinator,1,1,1,1
+access_wsb_classroom_observation_hrt,wsb.classroom.observation hrt,model_wsb_classroom_observation,wsb_school.group_wsb_hrt,1,0,0,0
+access_wsb_classroom_observation_readonly,wsb.classroom.observation readonly,model_wsb_classroom_observation,wsb_school.group_wsb_readonly,1,0,0,0
+
+access_wsb_monthly_summary_admin,wsb.monthly.summary admin,model_wsb_monthly_summary,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_monthly_summary_coordinator,wsb.monthly.summary coordinator,model_wsb_monthly_summary,wsb_school.group_wsb_coordinator,1,1,1,1
+access_wsb_monthly_summary_hrt,wsb.monthly.summary hrt,model_wsb_monthly_summary,wsb_school.group_wsb_hrt,1,0,0,0
+access_wsb_monthly_summary_readonly,wsb.monthly.summary readonly,model_wsb_monthly_summary,wsb_school.group_wsb_readonly,1,0,0,0
+
+access_wsb_teacher_performance_line_admin,wsb.teacher.performance.line admin,model_wsb_teacher_performance_line,wsb_school.group_wsb_admin,1,1,1,1
+access_wsb_teacher_performance_line_coordinator,wsb.teacher.performance.line coordinator,model_wsb_teacher_performance_line,wsb_school.group_wsb_coordinator,1,1,1,1
+access_wsb_teacher_performance_line_hrt,wsb.teacher.performance.line hrt,model_wsb_teacher_performance_line,wsb_school.group_wsb_hrt,1,0,0,0
+access_wsb_teacher_performance_line_readonly,wsb.teacher.performance.line readonly,model_wsb_teacher_performance_line,wsb_school.group_wsb_readonly,1,0,0,0
+
+access_subject_info,subject.info,model_subject_info,wsb_school.group_wsb_readonly,1,0,0,0

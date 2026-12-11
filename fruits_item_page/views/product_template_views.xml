@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_fruits" model="ir.ui.view">
+        <field name="name">product.template.form.fruits</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Fruits Page" name="fruits_page">
+                    <group>
+                        <group>
+                            <field name="fruits_published"/>
+                            <field name="fruits_category_id"/>
+                            <field name="fruits_unit_label" placeholder="e.g. 1 kg, Box (5 kg)"/>
+                        </group>
+                        <group>
+                            <field name="fruits_compare_price"/>
+                        </group>
+                    </group>
+                    <field name="fruits_description" placeholder="Short description shown in the product popup"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_list_view_fruits" model="ir.ui.view">
+        <field name="name">product.template.list.fruits</field>
+        <field name="model">product.template</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="fruits_category_id"/>
+                <field name="fruits_unit_label"/>
+                <field name="list_price"/>
+                <field name="fruits_compare_price"/>
+                <field name="qty_available" string="On Hand"/>
+                <field name="uom_id" groups="uom.group_uom" readonly="1"/>
+                <field name="fruits_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_template_search_view_fruits" model="ir.ui.view">
+        <field name="name">product.template.search.fruits</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_to_sell']" position="before">
+                <filter string="On Fruits Page" name="fruits_published" domain="[('fruits_published', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fruits_product_action" model="ir.actions.act_window">
+        <field name="name">Fruits Page Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('product_template_list_view_fruits')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('product.product_template_form_view')})]"/>
+        <field name="context">{'search_default_fruits_published': 1, 'default_fruits_published': True, 'default_sale_ok': True, 'default_is_storable': True}</field>
+    </record>
+</odoo>
